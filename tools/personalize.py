@@ -87,7 +87,47 @@ def projects():
                 f'<div class="{tc}"><div {REV}><span aria-hidden="true" class="index-numeral block" style="color:color-mix(in srgb, var(--row-accent) 40%, transparent)">{i + 1:02d}</span>'
                 f'<p class="text-label mt-4" style="color:var(--row-accent)">{e(tag)}</p><h3 class="text-display-sm mt-3 text-ink">{e(p["name"])}</h3><p class="mt-2 text-lg text-muted">{e(p["subtitle"])}</p>'
                 f'<p class="mt-5 leading-[1.8] text-muted">{e(p["description"])}</p>{metric}<p class="mt-5 font-mono text-[13px] leading-relaxed text-muted">{e(p["stack"])}</p>{links}</div></div></div></article>')
-    return '<div class="mt-16 lg:mt-20">' + ''.join(one(i, p) for i, p in enumerate(x for x in d['projects'] if not x.get('hidden')))
+    return '<div class="mt-16 lg:mt-20">' + ''.join(one(i, p) for i, p in enumerate([x for x in d['projects'] if not x.get('hidden')][1:], start=1))
+
+
+def call():
+    nodes = ''.join(
+        f'<li><button type="button" data-node="{i}" data-detail="{e(x)}" aria-pressed="false" class="call-node w-full text-left"><span class="node-name">{e(t)}</span><span class="call-ms todo-ms">— ms</span></button></li>'
+        for i, (n, t, x) in enumerate(d['demoFlow']))
+    script = html.escape(json.dumps(d['callScript']), quote=True)
+    return (f'<div id="call" data-script="{script}">'
+            '<div class="win-bar"><span>suyash@graas:~/voice-agent</span><button type="button" id="call-toggle" class="win-btn">Pause</button></div>'
+            '<div class="win-body"><p class="prompt">simulate-call --provider gemini</p>'
+            '<div class="relative"><div class="call-track" aria-hidden="true"><span id="call-packet"></span></div>'
+            f'<ol class="pipeline">{nodes}</ol></div>'
+            f'<p id="call-detail" aria-live="polite" class="call-detail">{e(d["demoFlow"][0][2])}</p>'
+            '<ul id="call-log" aria-label="Simulated call transcript"></ul>'
+            f'<p class="call-note">{e(d["callNote"])}</p></div></div>')
+
+
+def demo():
+    p = next(x for x in d['projects'] if not x.get('hidden'))
+    src = 'projects/poster.svg'
+    def rows(title, items):
+        r = ''.join(
+            f'<div class="row{" todo" if k.startswith("TODO") else ""}"><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in items)
+        return f'<section class="log"><h3>{e(title)}</h3><dl>{r}</dl></section>'
+    segs = ''.join(f'<li class="lat-seg" style="--i:{i}"><span class="lat-fill"></span><span class="mt-2 block text-muted">{e(s)}</span></li>' for i, s in enumerate(d['demoLatency']))
+    lat = ('<div class="mt-12 todo" id="latency"><p class="text-muted">Per-stage latency</p><ol class="mt-3 flex gap-1">' + segs + '</ol>'
+           '<p class="mt-3 text-accent">' + e(d['demoLatencyNote']) + '</p></div>')
+    code = (f'<a href="{p["code"]}" target="_blank" rel="noopener noreferrer" class="link-underline is-drawn mt-6 inline-block text-ink">Code on GitHub ↗</a>' if p['code'] else '')
+    more = (f'<p class="mt-16 border-t border-line pt-6 text-muted">Other work is on '
+            f'<a href="{d["github"]}" target="_blank" rel="noopener noreferrer" class="link-underline is-drawn text-ink">GitHub ↗</a></p>') if d['github'] else ''
+    return ('<div class="mt-14 lg:mt-16">' + media(p, src)
+            + '<details class="todo mt-8 border-t border-line pt-4"><summary class="cursor-pointer text-muted">Summary &amp; transcript</summary>'
+            f'<p class="mt-3 max-w-[68ch] text-muted">{e(d["demoSummary"])}</p></details>'
+            f'<p class="todo mt-6 text-accent">{e(d["demoBaselines"])}</p>'
+            + lat
+            + '<div class="mt-12 grid gap-8 lg:grid-cols-12"><p class="body-copy lg:col-span-7">' + e(p['description']) + '</p>'
+            '<div class="lg:col-span-4 lg:col-start-9"><p class="stack-note">' + e(p['metric']) + '</p>'
+            '<p class="stack-list">' + e(p['stack']) + '</p>' + code + '</div></div>'
+            '<div class="logs">' + rows('Decisions and trade-offs', d['demoDecisions']) + rows('Failure cases and fixes', d['demoFailures']) + rows("What I'd do next", d['demoNext']) + '</div>'
+            + more + '</div>')
 
 
 def contact_rows():
@@ -106,17 +146,17 @@ def contact_rows():
 
 
 tokens = {
-    '@facts': facts(), '@whatIDo': what_i_do(), '@skills': skills(),
-    '@experience': experience(), '@projects': projects(), '@contactRows': contact_rows(),
+    'build': str(int(__import__('time').time())),
+    '@call': call(),
+    '@projects': projects(),
+    '@demo': demo(), 'demoHeading': e(d['demoHeading']), 'demoSub': e(d['demoSub']),
+    '@contactRows': contact_rows(),
     'metaDescription': e(d['metaDescription']), 'title': d['title'], 'keywords': d['keywords'],
     'name': d['name'], 'headline': d['headline'], 'city': d['city'], 'status': d['status'],
     'heroLine1': d['heroLines'][0],
     'heroLine2': d['heroLines'][1].replace('<em>', '<em class="not-italic text-accent">'),
-    'heroIntro': e(d['heroIntro']), 'resumeFile': d['resumeFile'],
-    'aboutLead': e(d['aboutLead']), 'aboutP1': e(d['aboutParagraphs'][0]), 'aboutP2': e(d['aboutParagraphs'][1]),
-    'photo': d.get('photo', 'suyash.jpg').lstrip('/'), 'coords': d['coords'],
-    'skillsHeading': e(d['skillsHeading']), 'experienceHeading': e(d['experienceHeading']),
-    'projectsHeading': e(d['projectsHeading']), 'contactHeading': e(d['contactHeading']),
+    'heroIntro': e(d['heroIntro']), 'statsNote': e(d['statsNote']), 'resumeFile': d['resumeFile'],
+    'contactHeading': e(d['contactHeading']),
     'contactIntro': e(d['contactIntro']), 'email': d['email'], 'contactNote': e(d['contactNote']),
     'siteUrl': d['siteUrl'], 'location': d['location'], 'tzShort': d['timezone'].split('(')[1][:-1],
 }

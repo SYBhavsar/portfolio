@@ -8,3 +8,6 @@ assets/
 # Phase 1 reference material (contains the design source's personal content)
 reference/
 tools/build.py
+
+# built site
+v2/dist/

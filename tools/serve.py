@@ -3,7 +3,7 @@ import os
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 # Only the site itself is served; résumé sources, FAQ, reference/ and tooling stay private.
-ALLOWED = ('/index.html', '/src/', '/public/', '/fonts/', '/projects/', '/icon.svg', '/profile-placeholder.svg', '/suyash.jpg', '/resume.pdf', '/og.png', '/robots.txt')
+ALLOWED = ('/index.html', '/v2/','/src/', '/public/', '/fonts/', '/projects/', '/icon.svg', '/profile-placeholder.svg', '/suyash.jpg', '/resume.pdf', '/og.png', '/robots.txt')
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -14,6 +14,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             if os.path.exists(alt):
                 return alt
         return p
+
+    def end_headers(self):
+        self.send_header('Cache-Control', 'no-store')
+        super().end_headers()
 
     def send_head(self):
         clean = self.path.split('?', 1)[0]

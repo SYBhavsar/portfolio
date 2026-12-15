@@ -22,18 +22,11 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Build index.html from template + JSON
-        run: python3 tools/personalize.py
-      - name: Assemble site
-        run: |
-          mkdir dist
-          cp index.html dist/
-          cp -r src dist/src
-          rm -f dist/src/template.html
-          cp -r public/. dist/
+      - name: Build the v2 site
+        run: python3 v2/build.py --dist
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: v2/dist
       - id: deployment
         uses: actions/deploy-pages@v4

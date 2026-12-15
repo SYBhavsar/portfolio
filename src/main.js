@@ -1,11 +1,10 @@
+if (/[?&]edit\b/.test(location.search)) document.documentElement.classList.add('edit');
 // Behaviour port of the reference (framer-motion + next-themes + React state), in vanilla JS.
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NAV = [
-  ['Profile', '#about'],
-  ['Stack', '#skills'],
-  ['Experience', '#experience'],
-  ['Work', '#projects'],
+  ['Demo', '#demo'],
+  ['Projects', '#projects'],
   ['Contact', '#contact'],
 ];
 
@@ -208,3 +207,81 @@ document.querySelectorAll('button[aria-label^="Watch "]').forEach((btn) => {
     animate(inner, { opacity: '0', transform: 'scale(0.97)' }, { opacity: '1', transform: 'scale(1)' }, 0.3);
   });
 });
+
+// Stat count-up
+document.querySelectorAll('#hero dd').forEach((dd) => {
+  const m = dd.textContent.match(/^(\D*)([\d,]+)(.*)$/);
+  if (!m || reduced) return;
+  const target = parseInt(m[2].replace(/,/g, ''), 10);
+  const fmt = (v) => (m[2].includes(',') ? v.toLocaleString('en-US') : String(v));
+  const t0 = performance.now() + 700;
+  const tick = (now) => {
+    const p = Math.min(1, Math.max(0, (now - t0) / 1200));
+    dd.textContent = `${m[1]}${fmt(Math.round(target * (1 - Math.pow(1 - p, 3))))}${m[3]}`;
+    if (p < 1) requestAnimationFrame(tick);
+  };
+  dd.textContent = `${m[1]}0${m[3]}`;
+  requestAnimationFrame(tick);
+});
+
+// Live call pipeline simulation
+const call = document.getElementById('call');
+if (call) {
+  const script = JSON.parse(call.dataset.script);
+  const nodes = [...call.querySelectorAll('.call-node')];
+  const log = document.getElementById('call-log');
+  const packet = document.getElementById('call-packet');
+  const detailEl = document.getElementById('call-detail');
+  const toggle = document.getElementById('call-toggle');
+  let run = 0;
+  let playing = false;
+  const setNode = (i) => {
+    nodes.forEach((n, k) => { n.classList.toggle('on', k === i); n.setAttribute('aria-pressed', String(k === i)); });
+    detailEl.textContent = nodes[i].dataset.detail;
+    const r = nodes[i].getBoundingClientRect();
+    const cr = call.querySelector('.call-track').getBoundingClientRect();
+    packet.style.left = `${r.left - cr.left + 6}px`;
+  };
+  const addLine = ([, who, text, kind]) => {
+    if (!text) return;
+    const li = document.createElement('li');
+    if (kind === 'barge') li.className = 'barge';
+    li.innerHTML = `<b></b> <span></span>${kind === 'barge' ? ' <em class="not-italic text-accent">[barge-in]</em>' : ''}`;
+    li.firstChild.textContent = `${who}:`;
+    li.querySelector('span').textContent = text;
+    log.appendChild(li);
+    while (log.children.length > 5) log.firstChild.remove();
+  };
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const play = async () => {
+    const id = ++run;
+    playing = true;
+    toggle.textContent = 'Pause';
+    while (id === run) {
+      log.innerHTML = '';
+      for (const ev of script) {
+        if (id !== run) return;
+        setNode(ev[0]);
+        addLine(ev);
+        await sleep(ev[2] ? 1500 : 800);
+      }
+      await sleep(3000);
+    }
+  };
+  const pause = () => { run++; playing = false; toggle.textContent = 'Run call'; };
+  nodes.forEach((n, i) => n.addEventListener('click', () => { pause(); setNode(i); }));
+  toggle.addEventListener('click', () => (playing ? pause() : play()));
+  window.addEventListener('resize', () => { const on = nodes.findIndex((n) => n.classList.contains('on')); if (on >= 0) setNode(on); });
+  if (reduced) {
+    script.forEach(addLine);
+    pause();
+    setNode(0);
+  } else {
+    setNode(0);
+    setTimeout(play, 900);
+  }
+}
+
+// Latency bar on scroll
+const lat = document.getElementById('latency');
+if (lat) onceInView(lat, 40, () => lat.classList.add('in'));

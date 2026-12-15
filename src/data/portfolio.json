@@ -2,36 +2,36 @@
   "_notes": "Single source of truth for personal content. Rebuild with: python3 tools/personalize.py. Empty url => row/link omitted (never guessed). Project 'image': path under public/ (e.g. /projects/foo.png); empty or missing file => /projects/placeholder.svg.",
   "name": "Suyash Bhavsar",
   "initials": "SB",
-  "headline": "AI Engineer",
+  "headline": "Voice AI Engineer",
   "city": "Pune",
   "location": "Pune, India",
   "timezone": "India (GMT+5:30)",
   "coords": "18.52°N 73.86°E",
   "status": "Open to new roles",
-  "title": "Suyash Bhavsar — AI Engineer",
-  "metaDescription": "AI Engineer in Pune, India. I build real-time voice AI, LLM and RAG systems, and the low-latency backend services behind them — FastAPI, Redis and async processing.",
-  "keywords": "AI Engineer,Voice AI,LLM,RAG,FastAPI,Redis,Backend,Pune",
+  "title": "Suyash Bhavsar — Voice AI Engineer",
+  "metaDescription": "Voice AI Engineer in Pune, India. I build real-time voice agents, and the tools that test and measure them.",
+  "keywords": "Voice AI Engineer,Voice AI,VAD,Voice Agent Testing,LLM,RAG,FastAPI,Redis,Backend,Pune",
   "heroLines": [
-    "I build voice & LLM",
-    "systems that <em>scale.</em>"
+    "I build real-time",
+    "voice AI that scales."
   ],
-  "heroIntro": "Production voice agents, LLM/RAG pipelines and the low-latency, event-driven backends behind them — FastAPI, Redis and async processing.",
+  "heroIntro": "AI Engineer at Graas. I built the production voice agent behind WhatsApp and web calls — full-duplex, low-latency, FastAPI + WebRTC. Here's a working demo of the approach.",
   "stats": [
     [
-      "1000+",
-      "Daily user queries · Graas"
+      "500+",
+      "Concurrent sessions · Graas"
+    ],
+    [
+      "~40%",
+      "Lower response latency · Graas"
     ],
     [
       "5,000+",
       "Customers reached · Graas"
     ],
     [
-      "500+",
-      "Concurrent sessions · Graas"
-    ],
-    [
-      "12",
-      "Tenant orgs · Graas"
+      "1000+",
+      "Daily user queries · Graas"
     ]
   ],
   "aboutLead": "I'm an AI Engineer at Graas in Pune, building real-time voice AI and LLM/RAG systems.",
@@ -334,6 +334,32 @@
       "video": "/projects/demo-placeholder.webm"
     },
     {
+      "accent": "teal",
+      "year": "",
+      "tag": "Voice AI · Testing",
+      "name": "Voice Simulator",
+      "subtitle": "Test calls for voice agents before they ship",
+      "description": "Places simulated and replayed calls to a voice agent, with per-case customer and line conditions such as noise or dropped audio. An LLM judge scores call recordings, and results are grouped into runs that can be browsed and opened call by call.",
+      "metric": "Simulated + replayed calls · LLM-as-judge scoring",
+      "stack": "Python / FastAPI / React / Gemini Live / Deepgram / SQLAlchemy",
+      "live": "",
+      "code": "",
+      "image": "/projects/voice-simulator.png"
+    },
+    {
+      "accent": "violet",
+      "year": "",
+      "tag": "Voice AI · Evaluation",
+      "name": "VAD Accuracy Check",
+      "subtitle": "Does the voice agent listen well?",
+      "description": "Turns \"it feels worse lately\" into numbers. You mark a call by ear, and the tool compares Gemini, Silero and Silero + Smart Turn on noticing when the caller starts and stops talking and on ignoring fillers like \"hmm\". It also searches for better detector settings.",
+      "metric": "Speech start · end of turn · filler handling",
+      "stack": "Python / FastAPI / ONNX Runtime / Silero VAD / Smart Turn / Gemini",
+      "live": "",
+      "code": "https://github.com/SYBhavsar/VAD-accuracy",
+      "image": "/projects/vad-accuracy.png"
+    },
+    {
       "accent": "amber",
       "year": "",
       "tag": "RAG · Backend",
@@ -344,7 +370,8 @@
       "stack": "FastAPI / Celery / Scrapy / Redis / PostgreSQL / Pinecone / LangChain",
       "live": "",
       "code": "https://github.com/SYBhavsar/CompeteAI",
-      "image": ""
+      "image": "",
+      "hidden": true
     },
     {
       "accent": "lime",
@@ -357,7 +384,8 @@
       "stack": "Node.js / JavaScript / AST parsing / Tailwind CSS",
       "live": "",
       "code": "https://github.com/SYBhavsar/Tailwind-Magic",
-      "image": ""
+      "image": "",
+      "hidden": true
     },
     {
       "accent": "teal",
@@ -384,7 +412,8 @@
       "stack": "Python / TensorFlow / Keras / Flask",
       "live": "",
       "code": "https://github.com/SYBhavsar/Writing-classifier",
-      "image": ""
+      "image": "",
+      "hidden": true
     },
     {
       "accent": "coral",
@@ -401,8 +430,8 @@
       "hidden": true
     }
   ],
-  "contactHeading": "Have something worth shipping?",
-  "contactIntro": "Tell me about the product, the problem, or the role — email works best.",
+  "contactHeading": "Let's talk.",
+  "contactIntro": "Happy to walk through the architecture, the trade-offs, or the production version at Graas.",
   "email": "bhavsarsuyash30@gmail.com",
   "phone": "+91 7350916215",
   "phoneDisplay": "+91 73509 16215",
@@ -411,5 +440,138 @@
   "resumeFile": "Suyash_Bhavsar_Resume.pdf",
   "contactNote": "Open to AI engineering roles — Pune or remote (India).",
   "publication": "Predicting Student Placement using Machine Learning Models: A Comparative Analysis — International Journal For Multidisciplinary Research (May 2024)",
-  "siteUrl": "https://suyashbhavsar.in"
+  "siteUrl": "https://suyashbhavsar.in",
+  "demoHeading": "Voice Calling Agent",
+  "demoFlow": [
+    [
+      "01",
+      "Mic (WebRTC)",
+      "Browser captures microphone audio and opens a WebRTC session with the backend."
+    ],
+    [
+      "02",
+      "FastAPI",
+      "Receives the audio stream, manages the session, and handles interruptions and partial transcripts."
+    ],
+    [
+      "03",
+      "Provider",
+      "Pluggable layer over OpenAI Realtime and Gemini Live behind one interface, with mid-call tool calling."
+    ],
+    [
+      "04",
+      "Tool call",
+      "Runs a function mid-conversation (mocked in the repo, against a SQLite product catalogue)."
+    ],
+    [
+      "05",
+      "Voice reply",
+      "Streams the synthesized voice back, with live transcripts over WebSocket."
+    ]
+  ],
+  "statsNote": "Figures from production systems I worked on at Graas.",
+  "demoSummary": "TODO: 2–3 line text summary of the demo for skimmers (what it does, what to watch for), plus a transcript once the video exists.",
+  "demoDecisions": [
+    [
+      "One session layer, many providers",
+      "A base client and factory sit behind one session over WebRTC and WebSocket transports. Barge-in is handled per provider: truncate the audio for OpenAI, do nothing for Gemini. Gemini runs in production."
+    ],
+    [
+      "Ringback clip to mask connect time",
+      "On outbound calls the callee can answer before the AI connection is ready. I tried pre-warming it while the phone rings, then reverted that and play a ringback clip while the AI connects. A pragmatic workaround: the caller hears ringing, not silence."
+    ],
+    [
+      "Noise-cancellation vendor",
+      "Adopted Krisp, then replaced it with Hush on cost. Only the audio sent to the AI is filtered; recordings keep the raw audio."
+    ]
+  ],
+  "demoFailures": [
+    [
+      "Filler sounds cutting the agent off",
+      "Speech must stay voiced for 700 ms while the bot is speaking before it counts as a barge-in (Silero VAD, enabled per organisation, with tests)."
+    ],
+    [
+      "AI audio missing from recordings",
+      "Backlogged customer audio pushed the recorder's flush boundary past the AI's audio. Fix: start recording as soon as the transport exists and anchor on the first frame."
+    ],
+    [
+      "First word dropped",
+      "The greeting went out before Gemini finished setup. Fix: wait for setup to complete before sending it."
+    ],
+    [
+      "Pool exhaustion under load",
+      "A DB session opened per audio event ran the pool dry. Fix: one session per call."
+    ]
+  ],
+  "demoNext": [
+    [
+      "TODO: Evaluation",
+      "The next eval or A/B step."
+    ],
+    [
+      "TODO: Scale and cost",
+      "What changes at higher concurrency, with real numbers."
+    ]
+  ],
+  "demoBaselines": "TODO: baselines — e.g. latency before the ~40% reduction, how it was measured, and your contribution vs. the team's.",
+  "demoLatency": [
+    "Mic (WebRTC)",
+    "FastAPI",
+    "Provider",
+    "Tool call",
+    "Voice reply"
+  ],
+  "demoLatencyNote": "Illustrative layout, not measured data. TODO: replace with real per-stage ms from your latency logs.",
+  "callScript": [
+    [
+      0,
+      "Caller",
+      "Where's my order?",
+      ""
+    ],
+    [
+      1,
+      "",
+      "",
+      ""
+    ],
+    [
+      2,
+      "",
+      "",
+      ""
+    ],
+    [
+      3,
+      "Tool",
+      "lookup_order() → shipped",
+      ""
+    ],
+    [
+      2,
+      "Agent",
+      "It ships tomorrow, and it will—",
+      ""
+    ],
+    [
+      0,
+      "Caller",
+      "Wait, can I change the address?",
+      "barge"
+    ],
+    [
+      2,
+      "Agent",
+      "Sure — what's the new address?",
+      ""
+    ],
+    [
+      4,
+      "",
+      "",
+      ""
+    ]
+  ],
+  "callNote": "Simulation of the pipeline, not a real call.",
+  "demoSub": "A streaming voice agent: browser, WebRTC, FastAPI, Gemini or OpenAI, and a spoken reply with live transcripts."
 }

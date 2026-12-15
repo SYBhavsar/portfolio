@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <link rel="canonical" href="{{siteUrl}}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{siteUrl}}">
+  <meta property="og:image" content="{{siteUrl}}og.png">
+  <meta property="og:image:alt" content="{{ogAlt}}">
+  <meta property="og:site_name" content="{{name}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{title}}">
+  <meta name="twitter:description" content="{{description}}">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/bricolage-500-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.className += ' js';</script>
+  <script type="application/ld+json">{{personJson}}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="in">
+      <p class="name"><a href="#main">{{name}}</a></p>
+      <nav aria-label="Main">
+{{navLinks}}
+        <a class="primary" href="mailto:{{email}}">{{emailLabel}}</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="in">
+        <h1 id="hero-title">{{hero.headline}}</h1>
+        <p class="intro">{{hero.intro}}</p>
+        <p class="buttons">
+          <a class="btn solid" href="#projects">{{hero.projectsButton}}</a>
+          <a class="btn" href="{{assetBase}}{{resumeFile}}">{{resumeLabel}}</a>
+        </p>
+      </div>
+      <div class="wave" id="wave" aria-hidden="true"></div>
+      <div class="in try" id="try" role="group" aria-labelledby="try-title">
+        <h2 id="try-title">{{try.heading}}</h2>
+        <div class="talk" aria-live="polite">
+          <p class="bot"><b>{{try.botLabel}}</b> <span id="try-bot">{{try.sentence}}</span></p>
+          <p class="you" id="try-you" hidden></p>
+          <p class="outcome" id="try-result">{{try.idleResult}}</p>
+        </div>
+        <div class="choices" id="try-choices" hidden>
+{{tryButtons}}
+        </div>
+      </div>
+    </section>
+
+    <section class="strip" aria-label="At a glance">
+      <dl class="facts">
+{{heroFacts}}
+      </dl>
+      <ul class="proof">
+{{heroProof}}
+      </ul>
+    </section>
+
+    <section class="block skills" id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">{{skills.heading}}</h2>
+      <dl class="route">
+{{skillRows}}
+      </dl>
+    </section>
+
+    <section class="block" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">{{projects.heading}}</h2>
+      <p class="lead">{{projects.lead}}</p>
+
+      <article class="project" aria-labelledby="agent-title">
+        <h3 id="agent-title">{{agent.heading}}</h3>
+        <p class="summary">{{agent.summary}}</p>
+        <p class="demo"><a class="btn solid" href="{{agent.demo.url}}">{{agent.demo.label}}</a> <span class="small">{{agent.demo.note}}</span></p>
+        <ul class="points">
+{{agentPoints}}
+        </ul>
+        <p class="follow">{{agent.follow}}</p>
+        <button type="button" class="solid" id="play" hidden>{{agent.play}}</button>
+        <ol class="stages" id="stages">
+{{agentStages}}
+        </ol>
+        <p class="stage-note" id="stage-note" aria-live="polite">{{agent.pick}}</p>
+        <p>{{agent.latency}}</p>
+        <p class="small">{{agent.stack}}</p>
+        <p><a href="{{agent.codeUrl}}">{{agent.codeLabel}}</a></p>
+      </article>
+
+      <article class="project" aria-labelledby="vad-title">
+        <h3 id="vad-title">{{vad.heading}}</h3>
+        <p class="summary">{{vad.summary}}</p>
+        <ul class="points">
+{{vadPoints}}
+        </ul>
+
+        <div class="clip" id="clip" hidden>
+          <h4>{{vad.tryLabel}}</h4>
+          <p class="sr-only">{{vad.srDescription}}</p>
+          <div class="scope" aria-hidden="true">
+            <div class="bars" id="bars"></div>
+            <div class="pin guess-pin" id="guess-pin"></div>
+            <div class="pin rule-pin" id="rule-pin" hidden></div>
+            <div class="words" id="words" hidden></div>
+          </div>
+          <label for="guess">{{vad.guessLabel}}</label>
+          <input id="guess" type="range" min="0" max="{{vad.totalMs}}" step="100" value="1000">
+          <button type="button" class="solid" id="check">{{vad.check}}</button>
+          <p class="verdict" id="verdict" aria-live="polite"></p>
+
+          <div class="rule" id="rule" hidden>
+            <label for="silence">{{vad.ruleLabel}} <output id="silence-out" for="silence"></output></label>
+            <input id="silence" type="range" min="300" max="1500" step="100" value="700">
+            <p class="verdict" id="rule-verdict" aria-live="polite"></p>
+          </div>
+          <p class="small">{{vad.key}} {{vad.clipNote}}</p>
+        </div>
+
+        <div class="tool">
+          <div>
+            <h4>{{vad.toolHeading}}</h4>
+            <ul class="points">
+{{vadToolPoints}}
+            </ul>
+            <div class="compare">
+              <p class="compare-title">{{vad.compare.title}}</p>
+              <ul>
+{{compareRows}}
+              </ul>
+              <p class="small">{{vad.compare.note}}</p>
+            </div>
+            <p class="small">{{vad.stack}}</p>
+            <p><a href="{{vad.codeUrl}}">{{vad.codeLabel}}</a></p>
+          </div>
+          <a class="shot" href="{{assetBase}}{{vad.image}}">
+            <img src="{{assetBase}}{{vad.image}}" width="{{vad.imageWidth}}" height="{{vad.imageHeight}}" loading="lazy" alt="{{vad.imageAlt}}">
+          </a>
+        </div>
+      </article>
+
+      <article class="project" aria-labelledby="sim-title">
+        <h3 id="sim-title">{{sim.heading}}</h3>
+        <p class="summary">{{sim.summary}}</p>
+        <p class="body">{{sim.lead}}</p>
+
+        <ul class="plain" id="sim-static">
+{{simConditions}}
+        </ul>
+        <div class="sim-live" id="sim-live" hidden>
+          <fieldset class="pills">
+            <legend>{{sim.legend}}</legend>
+{{simRadios}}
+          </fieldset>
+          <div class="scope sim-scope" aria-hidden="true">
+            <div class="bars" id="sim-other"></div>
+            <div class="bars" id="sim-bars"></div>
+          </div>
+          <p class="verdict" id="sim-text" aria-live="polite"></p>
+          <p class="small">{{sim.clipNote}}</p>
+        </div>
+
+        <div class="tool">
+          <div>
+            <h4>{{sim.toolHeading}}</h4>
+            <ul class="points">
+{{simToolPoints}}
+            </ul>
+            <p class="steps-title">{{sim.stepsHeading}}</p>
+            <ol class="steps">
+{{simSteps}}
+            </ol>
+            <p class="small">{{sim.stack}}</p>
+            <p><a href="{{sim.codeUrl}}">{{sim.codeLabel}}</a></p>
+          </div>
+          <figure class="shot">
+            <a href="{{assetBase}}{{sim.image}}"><img src="{{assetBase}}{{sim.image}}" width="{{sim.imageWidth}}" height="{{sim.imageHeight}}" loading="lazy" alt="{{sim.imageAlt}}"></a>
+            <figcaption class="small">{{sim.caption}}</figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <section class="block work" id="experience" aria-labelledby="work-title">
+      <h2 id="work-title">{{work.heading}}</h2>
+      <p class="years-title">{{work.yearsTitle}}</p>
+      <ol class="years">
+{{workYears}}
+      </ol>
+      <ol class="log">
+{{workJobs}}
+      </ol>
+
+      <div class="arch" id="arch">
+        <h3>{{work.arch.heading}}</h3>
+        <p class="small">{{work.arch.caption}}</p>
+        <ul class="legend">
+{{archLegend}}
+        </ul>
+        <button type="button" class="solid" id="arch-play" hidden>{{work.arch.play}}</button>
+        <div class="arch-grid">
+          <ol class="layers" id="arch-layers">
+{{archLayers}}
+          </ol>
+          <aside class="monitor" aria-label="{{work.arch.monitor.name}}">
+            <h4>{{work.arch.monitor.name}}</h4>
+            <p>{{work.arch.monitor.text}}</p>
+            <svg class="beat" viewBox="0 0 120 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="base" pathLength="100" d="M0 12h30l6-9 8 18 7-12 5 3h64"/><path class="live" pathLength="100" d="M0 12h30l6-9 8 18 7-12 5 3h64"/></svg>
+            <p class="small">{{work.arch.monitor.alerts}}</p>
+          </aside>
+        </div>
+        <figure class="shot monitor-shot">
+          <h4>{{work.arch.shot.heading}}</h4>
+          <p>{{work.arch.shot.text}}</p>
+          <a href="{{assetBase}}{{work.arch.shot.image}}"><img src="{{assetBase}}{{work.arch.shot.image}}" width="{{work.arch.shot.width}}" height="{{work.arch.shot.height}}" loading="lazy" alt="{{work.arch.shot.alt}}"></a>
+          <figcaption class="small">{{work.arch.shot.caption}}</figcaption>
+        </figure>
+        <div class="evaluation">
+          <h4>{{work.arch.evaluation.name}}</h4>
+          <p>{{work.arch.evaluation.text}}</p>
+        </div>
+        <p class="stage-note arch-note" id="arch-note" aria-live="polite">{{work.arch.pick}}</p>
+      </div>
+    </section>
+
+    <section class="block about" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">{{about.heading}}</h2>
+      <ul class="points prose">
+{{aboutPoints}}
+      </ul>
+      <p class="small">{{about.education}}</p>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact" aria-labelledby="contact-title">
+    <div>
+      <h2 id="contact-title">{{contact.heading}}</h2>
+      <p>{{contact.text}}</p>
+      <p class="wide"><a class="mail" href="mailto:{{email}}">{{email}}</a></p>
+      <p class="links">
+        <a href="{{linkedin}}">{{contact.linkedinLabel}}</a>
+        <a href="{{github}}">{{contact.githubLabel}}</a>
+        <a href="{{assetBase}}{{resumeFile}}">{{resumeLabel}}</a>
+      </p>
+      <p class="fine">{{contact.footer}}</p>
+    </div>
+  </footer>
+
+  <script type="application/json" id="content">{{json}}</script>
+  <script src="main.js"></script>
+</body>
+</html>
