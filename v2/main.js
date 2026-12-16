@@ -11,214 +11,111 @@
     return node;
   };
 
-  /* ---------- try it: talk over a voice bot ---------- */
-  const tryIt = content.try;
+  /* ---------- the sound wave under the hero ---------- */
   const wave = $("wave");
   const bars = Array.from({ length: 90 }, () => wave.appendChild(make("i")));
   const wait = (ms) => new Promise((done) => setTimeout(done, ms));
-  let run = 0;
-  let speaking = false;
 
-  const rest = () => bars.forEach((bar, i) => {
-    const shape = Math.sin((i / bars.length) * Math.PI);
-    bar.style.transform = `scaleY(${0.06 + 0.2 * shape * Math.abs(Math.sin(i * 0.55) * Math.cos(i * 0.19))})`;
+  const shape = (i) => Math.sin((i / bars.length) * Math.PI);
+  const base = (i) => 0.06 + 0.2 * shape(i) * Math.abs(Math.sin(i * 0.55) * Math.cos(i * 0.19));
+  const draw = (tick) => bars.forEach((bar, i) => {
+    bar.style.transform = `scaleY(${base(i) + 0.07 * shape(i) * Math.sin(tick * 0.18 + i * 0.35)})`;
   });
-
-  const setSpeaking = (on) => {
-    speaking = on;
-    if (!on) rest();
-  };
-  rest();
+  draw(0);
 
   if (!reduced) {
     let tick = 0;
     setInterval(() => {
-      if (document.hidden) return;
-      tick += 1;
-      bars.forEach((bar, i) => {
-        const shape = Math.sin((i / bars.length) * Math.PI);
-        if (speaking) {
-          bar.style.transform = `scaleY(${0.1 + Math.random() * shape * 0.9})`;
-        } else {
-          const base = 0.06 + 0.2 * shape * Math.abs(Math.sin(i * 0.55) * Math.cos(i * 0.19));
-          bar.style.transform = `scaleY(${base + 0.07 * shape * Math.sin(tick * 0.18 + i * 0.35)})`;
-        }
-      });
+      if (!document.hidden) draw(++tick);
     }, 110);
   }
 
-  const playScenario = async (id) => {
-    const scenario = tryIt.scenarios.find((item) => item.id === id) ?? { event: "", stops: false, result: tryIt.idleResult };
-    const mine = ++run;
-    const words = tryIt.sentence.split(" ");
-    const botLine = $("try-bot");
-    const youLine = $("try-you");
-    const result = $("try-result");
-    const eventAt = 4;
-
-    youLine.hidden = true;
-    result.textContent = "";
-    botLine.textContent = "";
-    setSpeaking(true);
-
-    for (let i = 0; i < words.length; i += 1) {
-      if (i === eventAt && scenario.event) {
-        youLine.textContent = `${tryIt.youLabel}: ${scenario.event}`;
-        youLine.hidden = false;
-        if (scenario.stops) {
-          botLine.textContent += " —";
-          break;
-        }
-      }
-      botLine.textContent += `${i ? " " : ""}${words[i]}`;
-      if (!reduced) await wait(170);
-      if (mine !== run) return;
-    }
-    setSpeaking(false);
-    result.textContent = scenario.result;
-  };
-
-  document.querySelectorAll("[data-try]").forEach((button) => {
-    button.addEventListener("click", () => {
-      playScenario(button.dataset.try);
-    });
-  });
-  $("try-choices").hidden = false;
-  playScenario(null);
-
-  /* ---------- has the caller finished? ---------- */
+  /* ---------- you are the bot ---------- */
   const { vad } = content;
-  const total = vad.totalMs;
-  const percent = (ms) => `${(ms / total) * 100}%`;
-  const seconds = (ms) => (ms / 1000).toFixed(1);
-  const spoken = (ms) => vad.words.find((word) => ms >= word.start && ms < word.end);
+  const { game } = vad;
+  const choices = $("game-choices");
+  const next = $("game-next");
+  let moment = 0;
+  let score = 0;
+  const playButton = $("game-play");
+  let playing = [];
+  let timers = [];
 
-  for (let i = 0; i < 120; i += 1) {
-    const ms = (i / 120) * total;
-    const loud = spoken(ms) ? 25 + 70 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.37)) : 3;
-    $("bars").appendChild(make("i")).style.height = `${loud}%`;
-  }
-  vad.words.forEach((word) => {
-    const span = $("words").appendChild(make("span", "", word.text));
-    span.style.left = percent(word.start);
-    span.style.width = percent(word.end - word.start);
-  });
-
-  const guess = $("guess");
-  const silence = $("silence");
-
-  const moveGuess = () => {
-    $("guess-pin").style.left = percent(Number(guess.value));
-    guess.setAttribute("aria-valuetext", `${seconds(Number(guess.value))} seconds`);
+  const hush = () => {
+    timers.forEach(clearTimeout);
+    playing.forEach((audio) => audio.pause());
+    timers = [];
+    playing = [];
   };
 
-  /** When a fixed silence rule would declare the caller finished. */
-  const ruleFiresAt = (needed) => {
-    for (let i = 0; i < vad.words.length; i += 1) {
-      const end = vad.words[i].end;
-      const next = vad.words[i + 1]?.start ?? Infinity;
-      if (next - end >= needed) return end + needed;
+  const playSounds = (sounds) => {
+    hush();
+    sounds.forEach((sound) => {
+      const audio = new Audio(`${content.assetBase}audio/${sound.file}`);
+      playing.push(audio);
+      const start = () => audio.play().catch(() => {});
+      if (sound.at === 0) start();
+      else timers.push(setTimeout(start, sound.at));
+    });
+  };
+  playButton.addEventListener("click", () => playSounds(game.moments[moment].sounds));
+
+  const fill = (step, bot, heard, ask) => {
+    hush();
+    playButton.hidden = step === "";
+    $("game-step").textContent = step;
+    $("game-bot").textContent = bot;
+    $("game-heard").textContent = heard;
+    $("game-ask").textContent = ask;
+    $("game-note").textContent = "";
+    choices.textContent = "";
+    next.hidden = true;
+  };
+
+  const showMoment = () => {
+    const item = game.moments[moment];
+    fill(`Moment ${moment + 1} of ${game.moments.length}`, `${game.botLabel}: ${item.bot}`, item.heard, item.ask);
+    item.choices.forEach((text, i) => {
+      const button = choices.appendChild(make("button", "", text));
+      button.type = "button";
+      button.addEventListener("click", () => {
+        const right = i === item.answer;
+        score += right ? 1 : 0;
+        if (i === item.stops) hush();
+        if (item.after) playSounds(item.after);
+        Array.from(choices.children).forEach((other) => { other.disabled = true; });
+        button.classList.add("picked");
+        $("game-note").textContent = `${right ? game.right : game.wrong} ${item.why}`;
+        $("game-note").dataset.result = right ? "right" : "wrong";
+        next.textContent = moment === game.moments.length - 1 ? game.finish : game.next;
+        next.hidden = false;
+        next.focus({ preventScroll: true }); // the clicked choice is now disabled
+      });
+    });
+  };
+
+  next.addEventListener("click", () => {
+    if (moment === game.moments.length) {
+      moment = 0;
+      score = 0;
+      showMoment();
+      playButton.focus({ preventScroll: true });
+      return;
     }
-    return total;
-  };
-
-  const applyRule = () => {
-    const needed = Number(silence.value);
-    const at = ruleFiresAt(needed);
-    $("silence-out").textContent = `${needed} ms`;
-    $("rule-pin").style.left = percent(at);
-    $("rule-verdict").textContent = at < vad.endMs
-      ? vad.cut.replace("{at}", seconds(at))
-      : vad.waited.replace("{wait}", seconds(at - vad.endMs));
-  };
-
-  guess.addEventListener("input", moveGuess);
-  silence.addEventListener("input", applyRule);
-  $("check").addEventListener("click", () => {
-    const off = Number(guess.value) - vad.endMs;
-    $("verdict").textContent = Math.abs(off) <= 300 ? vad.right : off < 0 ? vad.early : vad.late;
-    $("words").hidden = false;
-    $("rule").hidden = false;
-    $("rule-pin").hidden = false;
-    applyRule();
-  });
-
-  $("clip").hidden = false;
-  moveGuess();
-
-  /* ---------- will it cope with a bad line? ---------- */
-  const { sim } = content;
-  const noise = (i) => {
-    const x = Math.sin(i * 12.9898) * 43758.5453;
-    return x - Math.floor(x);
-  };
-  const SLOTS = 100;
-  const simBars = $("sim-bars");
-  const otherBars = $("sim-other");
-  const simSlots = Array.from({ length: SLOTS }, () => simBars.appendChild(make("i")));
-  const otherSlots = Array.from({ length: SLOTS }, () => otherBars.appendChild(make("i")));
-
-  const voiceAt = (ms) => sim.words.some((word) => ms >= word.start && ms < word.end);
-
-  const drawLine = (id) => {
-    simSlots.forEach((bar, i) => {
-      const ms = (i / SLOTS) * sim.totalMs;
-      let height = voiceAt(ms) ? 25 + 70 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.37)) : 3;
-      if (id === "noise") height = Math.max(height, 10 + noise(i) * 22);
-      if (id === "phone") height = voiceAt(ms) ? Math.min(Math.round(height / 12) * 12, 55) : 3;
-      if (id === "choppy" && ((ms > 650 && ms < 900) || (ms > 1350 && ms < 1550))) height = 0;
-      bar.style.height = `${height}%`;
-    });
-    otherSlots.forEach((bar, i) => {
-      const ms = (i / SLOTS) * sim.totalMs;
-      const there = id === "talker" && ms > 1100 && ms < 3300;
-      bar.style.height = there ? `${18 + 40 * Math.abs(Math.sin(i * 0.9 + 2) * Math.cos(i * 0.23))}%` : "0%";
-    });
-    $("sim-text").textContent = sim.conditions.find((c) => c.id === id).text;
-  };
-
-  document.querySelectorAll('input[name="line"]').forEach((radio) => {
-    radio.addEventListener("change", () => drawLine(radio.value));
-  });
-  drawLine("clean");
-  $("sim-static").hidden = true;
-  $("sim-live").hidden = false;
-
-  /* ---------- the agent's path ---------- */
-  const stages = $("stages");
-  const lights = Array.from(stages.children);
-  const play = $("play");
-  const note = $("stage-note");
-  let showing = 0;
-
-  const select = (index) => {
-    lights.forEach((item, i) => {
-      item.classList.toggle("lit", i === index);
-      item.classList.toggle("done", i < index);
-    });
-    note.textContent = index >= 0 ? content.agent.stages[index].text : content.agent.pick;
-  };
-
-  play.addEventListener("click", async () => {
-    const mine = ++showing;
-    for (let i = 0; i < lights.length; i += 1) {
-      select(i);
-      await wait(reduced ? 1500 : 1400);
-      if (mine !== showing) return;
+    moment += 1;
+    if (moment < game.moments.length) {
+      showMoment();
+      playButton.focus({ preventScroll: true });
+      return;
     }
-    select(-1);
-    play.textContent = content.agent.replay;
+    fill("", game.score.replace("{score}", score).replace("{total}", game.moments.length), game.outro, "");
+    next.textContent = game.again;
+    next.hidden = false;
+    next.focus({ preventScroll: true });
   });
 
-  lights.forEach((item, i) => {
-    item.querySelector(".node").addEventListener("click", () => {
-      showing += 1;
-      select(i);
-    });
-  });
-
-  play.textContent = content.agent.play;
-  play.hidden = false;
+  $("game").hidden = false;
+  showMoment();
 
   /* ---------- the system behind it ---------- */
   const layerItems = Array.from($("arch-layers").querySelectorAll(".lyr"));
@@ -258,14 +155,10 @@
   archPlay.hidden = false;
 
   /* ---------- gentle motion ---------- */
-  document.querySelectorAll(".compare .dots").forEach((row) => {
-    row.querySelectorAll("i").forEach((dot, n) => dot.style.setProperty("--n", n));
-  });
-
   const revealSelector = [
     ".block > h2", ".block > .lead", ".project h3", ".project .summary", ".project h4",
-    ".project .points li", ".compare", ".shot", ".clip", ".sim-live", ".stages", ".log > li",
-    ".route > div", ".years li", ".demo", ".arch", ".about .points li", ".strip > *",
+    ".project .points li", ".panel", ".how > li", ".features li", ".shot", ".game", ".stages", ".log > li",
+    ".skill-grid > li", ".demo", ".arch", ".about .points li", ".strip > *",
   ].join(",");
   const targets = Array.from(document.querySelectorAll(revealSelector));
   targets.forEach((node) => {
@@ -283,12 +176,4 @@
   }, { threshold: 0.15 });
   targets.forEach((node) => seen.observe(node));
 
-  if (!reduced) {
-    const autoplay = new IntersectionObserver((entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      autoplay.disconnect();
-      play.click();
-    }, { threshold: 0.5 });
-    autoplay.observe(stages);
-  }
 })();

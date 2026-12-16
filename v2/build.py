@@ -53,62 +53,42 @@ def lookup(content: Content, dotted: str) -> str:
 
 
 def fragments(content: Content) -> dict[str, str]:
-    hero, try_, sim, agent = section(content, "hero"), section(content, "try"), section(content, "sim"), section(content, "agent")
+    hero, sim, agent = section(content, "hero"), section(content, "sim"), section(content, "agent")
     work, skills, about = section(content, "work"), section(content, "skills"), section(content, "about")
 
     facts = "\n".join(
         f'        <div><dt>{esc(f["label"])}</dt><dd>{esc(f["value"])}</dd></div>' for f in items(hero, "facts")
     )
-    proof = "\n".join(
-        f'        <li><strong>{esc(f["lead"])}</strong> {esc(f["text"])}</li>' for f in items(hero, "proof")
-    )
-    scenarios = "\n".join(
-        f'          <button type="button" data-try="{esc(sc["id"])}">{esc(sc["button"])}</button>' for sc in items(try_, "scenarios")
-    )
     nav = "\n".join(f'      <a href="{esc(n["href"])}">{esc(n["label"])}</a>' for n in items(content, "nav"))
 
-    conditions = "\n".join(
-        f'          <li><strong>{esc(c["label"])}.</strong> {esc(c["text"])}</li>' for c in items(sim, "conditions")
-    )
-    radios = "\n".join(
-        f'            <label><input type="radio" name="line" value="{esc(c["id"])}"'
-        f'{" checked" if i == 0 else ""}> {esc(c["label"])}</label>'
-        for i, c in enumerate(items(sim, "conditions"))
-    )
-    steps = "\n".join(f"          <li>{esc(step)}</li>" for step in sim["steps"])  # type: ignore[attr-defined]
 
     stages = "\n".join(
-        '          <li><button type="button" class="node"><span class="ico">{icon}</span>'
-        '<span class="nm">{name}</span><span class="tech">{tech}</span></button><p>{text}</p></li>'.format(
+        '          <li><div class="node"><span class="ico">{icon}</span>'
+        '<span class="nm">{name}</span><span class="tech">{tech}</span></div><p>{text}</p></li>'.format(
             icon=ICONS[str(s["icon"])], name=esc(s["name"]), tech=esc(s["tech"]), text=esc(s["text"])
         )
         for s in items(agent, "stages")
     )
 
     jobs = "\n".join(
-        '        <li><p class="when">{}</p><div><h3>{}</h3><ul>{}</ul></div></li>'.format(
+        '        <li><p class="when">{}</p><div><h3>{}</h3><p class="small">{}</p><ul>{}</ul></div></li>'.format(
             esc(job["dates"]),
             esc(job["role"]),
-            "".join(f"<li>{esc(b)}</li>" for b in job["bullets"]),  # type: ignore[attr-defined]
+            esc(job["title"]),
+            "".join(f'<li><strong>{esc(b["head"])}</strong><span>{esc(b["text"])}</span></li>' for b in job["bullets"]),  # type: ignore[attr-defined]
         )
         for job in items(work, "jobs")
     )
     skill_rows = "\n".join(
-        f'        <div><dt>{esc(g["part"])}</dt><dd>{esc(g["tools"])}</dd></div>' for g in items(skills, "groups")
+        f'        <li><h3>{esc(g["part"])}</h3><ul class="skill-tags">'
+        + "".join(f'<li{" class=\"core\"" if t["core"] else ""}>{esc(t["name"])}</li>' for t in g["tools"])  # type: ignore[attr-defined]
+        + "</ul></li>"
+        for g in items(skills, "groups")
     )
     def points(node: Content, key: str) -> str:
         return "\n".join(f"          <li>{esc(p)}</li>" for p in node[key])  # type: ignore[attr-defined]
 
     vad = section(content, "vad")
-    compare = section(vad, "compare")
-    rows = "\n".join(
-        '          <li class="{kind}"><span class="label">{label}</span>'
-        '<span class="dots" aria-hidden="true">{dots}</span><strong>{count}</strong></li>'.format(
-            kind=esc(r["kind"]), label=esc(r["label"]), count=esc(r["count"]), dots="<i></i>" * int(str(r["count"]))
-        )
-        for r in items(compare, "rows")
-    )
-
     person = {
         "@context": "https://schema.org",
         "@type": "Person",
@@ -118,9 +98,6 @@ def fragments(content: Content) -> dict[str, str]:
         "url": content["siteUrl"],
         "sameAs": [content["linkedin"], content["github"]],
     }
-    years = "\n".join(
-        f'        <li><strong>{esc(y["year"])}</strong><span>{esc(y["text"])}</span></li>' for y in items(work, "years")
-    )
     arch = section(work, "arch")
     layer_list = items(arch, "layers")
     between = items(arch, "between")
@@ -145,23 +122,51 @@ def fragments(content: Content) -> dict[str, str]:
     return {
         "archLayers": layers,
         "archLegend": legend,
-        "workYears": years,
         "heroFacts": facts,
-        "heroProof": proof,
-        "tryButtons": scenarios,
         "navLinks": nav,
-        "simConditions": conditions,
-        "simRadios": radios,
-        "simSteps": steps,
+        "simFeatures": "\n".join(
+            f'          <li><strong>{esc(f["title"])}</strong><span>{esc(f["text"])}</span></li>'
+            for f in items(sim, "features")
+        ),
+        "simFlow": "\n".join(
+            f'          <li><strong>{esc(s["name"])}</strong><span>{esc(s["text"])}</span></li>'
+            for s in items(section(sim, "flow"), "steps")
+        ),
+        "simTurns": "\n".join(
+            f'            <li><b>{esc(t["who"])}</b> {esc(t["text"])}</li>'
+            for t in items(section(sim, "verdict"), "turns")
+        ),
         "agentStages": stages,
         "workJobs": jobs,
         "skillRows": skill_rows,
         "aboutPoints": points(about, "points"),
-        "agentPoints": points(agent, "points"),
-        "vadPoints": points(vad, "points"),
-        "vadToolPoints": points(vad, "toolPoints"),
-        "simToolPoints": points(sim, "toolPoints"),
-        "compareRows": rows,
+        "agentFeatures": "\n".join(
+            f'          <li{" class=\"limit\"" if f.get("limit") else ""}><strong>{esc(f["title"])}</strong>'
+            f'<span>{esc(f["text"])}</span></li>'
+            for f in items(agent, "features")
+        ),
+        "vadHead": "".join(f'<th scope="col">{esc(c)}</th>' for c in section(vad, "results")["columns"]),  # type: ignore[attr-defined]
+        "vadRows": "\n".join(
+            '              <tr><th scope="row">{}</th>{}</tr>'.format(
+                esc(r["label"]),
+                "".join(
+                    f'<td{" class=\"best\"" if i == r["best"] else ""}>{esc(n)}</td>'
+                    for i, n in enumerate(r["values"])  # type: ignore[arg-type]
+                ),
+            )
+            for r in items(section(vad, "results"), "rows")
+        ),
+        "vadSteps": "\n".join(
+            f'          <li><strong>{esc(s["name"])}</strong><span>{esc(s["text"])}</span></li>'
+            for s in items(section(vad, "how"), "steps")
+        ),
+        "vadRank": "\n".join(
+            f'            <li><span class="who">{esc(r["name"])}</span><span class="bar" aria-hidden="true">'
+            f'<i style="width: {int(str(r["score"]))}%"></i></span><strong>{esc(r["score"])}</strong></li>'
+            for r in items(section(vad, "best"), "ranking")
+        ),
+        "vadFindings": points(section(vad, "best"), "findings"),
+        "vadTags": "".join(f"<li>{esc(t)}</li>" for t in vad["tags"]),  # type: ignore[attr-defined]
         "json": json.dumps({k: v for k, v in content.items() if k != "todo"}, ensure_ascii=False).replace("<", "\\u003c"),
         "personJson": json.dumps(person, ensure_ascii=False).replace("<", "\\u003c"),
     }
@@ -194,6 +199,7 @@ def build(dist: bool) -> None:
         for name in ("styles.css", "main.js", "icon.svg", "og.png"):
             shutil.copy(HERE / name, out / name)
         shutil.copytree(HERE / "fonts", out / "fonts")
+        shutil.copytree(PUBLIC / "audio", out / "audio")
         site = str(content["siteUrl"])
         (out / "sitemap.xml").write_text(
             '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -206,11 +212,12 @@ def build(dist: bool) -> None:
         )
         for name in ("resume.pdf", "CNAME"):
             shutil.copy(PUBLIC / name, out / name)
-        for name in ("vad-accuracy.png", "voice-simulator-crop.png", "monitoring-view.png"):
+        for name in ("vad-accuracy.png", "voice-simulator-crop.png", "voice-simulator-cases.png", "monitoring-view.png"):
             shutil.copy(PUBLIC / "projects" / name, out / "projects" / name)
 
-    if "example.com" in str(section(section(content, "agent"), "demo")["url"]):
-        print("WARNING: the demo link is a mock (example.com). Replace agent.demo.url before going live.")
+    for name in ("agent", "vad", "sim"):
+        if "example.com" in str(section(section(content, name), "demo")["url"]):
+            print(f"WARNING: the demo link is a mock (example.com). Replace {name}.demo.url before going live.")
     todo = content.get("todo", [])
     if isinstance(todo, list) and todo:
         print("Still to add:")

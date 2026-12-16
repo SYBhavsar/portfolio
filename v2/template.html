@@ -45,32 +45,11 @@
         </p>
       </div>
       <div class="wave" id="wave" aria-hidden="true"></div>
-      <div class="in try" id="try" role="group" aria-labelledby="try-title">
-        <h2 id="try-title">{{try.heading}}</h2>
-        <div class="talk" aria-live="polite">
-          <p class="bot"><b>{{try.botLabel}}</b> <span id="try-bot">{{try.sentence}}</span></p>
-          <p class="you" id="try-you" hidden></p>
-          <p class="outcome" id="try-result">{{try.idleResult}}</p>
-        </div>
-        <div class="choices" id="try-choices" hidden>
-{{tryButtons}}
-        </div>
-      </div>
     </section>
 
     <section class="strip" aria-label="At a glance">
       <dl class="facts">
 {{heroFacts}}
-      </dl>
-      <ul class="proof">
-{{heroProof}}
-      </ul>
-    </section>
-
-    <section class="block skills" id="skills" aria-labelledby="skills-title">
-      <h2 id="skills-title">{{skills.heading}}</h2>
-      <dl class="route">
-{{skillRows}}
       </dl>
     </section>
 
@@ -82,16 +61,13 @@
         <h3 id="agent-title">{{agent.heading}}</h3>
         <p class="summary">{{agent.summary}}</p>
         <p class="demo"><a class="btn solid" href="{{agent.demo.url}}">{{agent.demo.label}}</a> <span class="small">{{agent.demo.note}}</span></p>
-        <ul class="points">
-{{agentPoints}}
+        <ul class="features">
+{{agentFeatures}}
         </ul>
         <p class="follow">{{agent.follow}}</p>
-        <button type="button" class="solid" id="play" hidden>{{agent.play}}</button>
         <ol class="stages" id="stages">
 {{agentStages}}
         </ol>
-        <p class="stage-note" id="stage-note" aria-live="polite">{{agent.pick}}</p>
-        <p>{{agent.latency}}</p>
         <p class="small">{{agent.stack}}</p>
         <p><a href="{{agent.codeUrl}}">{{agent.codeLabel}}</a></p>
       </article>
@@ -99,108 +75,98 @@
       <article class="project" aria-labelledby="vad-title">
         <h3 id="vad-title">{{vad.heading}}</h3>
         <p class="summary">{{vad.summary}}</p>
-        <ul class="points">
-{{vadPoints}}
-        </ul>
-
-        <div class="clip" id="clip" hidden>
-          <h4>{{vad.tryLabel}}</h4>
-          <p class="sr-only">{{vad.srDescription}}</p>
-          <div class="scope" aria-hidden="true">
-            <div class="bars" id="bars"></div>
-            <div class="pin guess-pin" id="guess-pin"></div>
-            <div class="pin rule-pin" id="rule-pin" hidden></div>
-            <div class="words" id="words" hidden></div>
+        <p class="demo"><a class="btn solid" href="{{vad.demo.url}}">{{vad.demo.label}}</a> <span class="small">{{vad.demo.note}}</span></p>
+        <div class="game" id="game" hidden>
+          <div class="game-top">
+            <h4>{{vad.game.title}}</h4>
+            <p class="game-step" id="game-step"></p>
           </div>
-          <label for="guess">{{vad.guessLabel}}</label>
-          <input id="guess" type="range" min="0" max="{{vad.totalMs}}" step="100" value="1000">
-          <button type="button" class="solid" id="check">{{vad.check}}</button>
-          <p class="verdict" id="verdict" aria-live="polite"></p>
-
-          <div class="rule" id="rule" hidden>
-            <label for="silence">{{vad.ruleLabel}} <output id="silence-out" for="silence"></output></label>
-            <input id="silence" type="range" min="300" max="1500" step="100" value="700">
-            <p class="verdict" id="rule-verdict" aria-live="polite"></p>
+          <div class="game-talk" aria-live="polite">
+            <p class="game-bot" id="game-bot"></p>
+            <p class="game-heard" id="game-heard"></p>
           </div>
-          <p class="small">{{vad.key}} {{vad.clipNote}}</p>
+          <button type="button" class="game-play" id="game-play">{{vad.game.play}}</button>
+          <p class="game-ask" id="game-ask"></p>
+          <div class="game-choices" id="game-choices"></div>
+          <p class="game-note" id="game-note" aria-live="polite"></p>
+          <button type="button" class="game-next" id="game-next" hidden></button>
         </div>
 
-        <div class="tool">
-          <div>
-            <h4>{{vad.toolHeading}}</h4>
-            <ul class="points">
-{{vadToolPoints}}
-            </ul>
-            <div class="compare">
-              <p class="compare-title">{{vad.compare.title}}</p>
-              <ul>
-{{compareRows}}
-              </ul>
-              <p class="small">{{vad.compare.note}}</p>
-            </div>
-            <p class="small">{{vad.stack}}</p>
-            <p><a href="{{vad.codeUrl}}">{{vad.codeLabel}}</a></p>
+        <div class="panel">
+          <h4>{{vad.results.title}}</h4>
+          <p class="small">{{vad.results.note}}</p>
+          <div class="scroll">
+            <table class="results">
+              <thead><tr><td></td>{{vadHead}}</tr></thead>
+              <tbody>
+{{vadRows}}
+              </tbody>
+            </table>
           </div>
-          <a class="shot" href="{{assetBase}}{{vad.image}}">
-            <img src="{{assetBase}}{{vad.image}}" width="{{vad.imageWidth}}" height="{{vad.imageHeight}}" loading="lazy" alt="{{vad.imageAlt}}">
-          </a>
+          <p class="takeaway">{{vad.results.takeaway}}</p>
         </div>
+
+        <h4 class="sub">{{vad.how.title}}</h4>
+        <ol class="how">
+{{vadSteps}}
+        </ol>
+        <a class="shot" href="{{assetBase}}{{vad.image}}">
+          <img src="{{assetBase}}{{vad.image}}" width="{{vad.imageWidth}}" height="{{vad.imageHeight}}" loading="lazy" alt="{{vad.imageAlt}}">
+        </a>
+
+        <div class="panel">
+          <h4>{{vad.best.title}}</h4>
+          <p class="small">{{vad.best.lead}}</p>
+          <ol class="rank">
+{{vadRank}}
+          </ol>
+          <p class="small">{{vad.best.formula}} {{vad.best.settings}}</p>
+          <h4 class="sub">{{vad.best.findingsTitle}}</h4>
+          <ul class="points">
+{{vadFindings}}
+          </ul>
+        </div>
+
+        <ul class="tags">{{vadTags}}</ul>
+        <p><a href="{{vad.codeUrl}}">{{vad.codeLabel}}</a></p>
       </article>
 
       <article class="project" aria-labelledby="sim-title">
         <h3 id="sim-title">{{sim.heading}}</h3>
         <p class="summary">{{sim.summary}}</p>
+        <p class="demo"><a class="btn solid" href="{{sim.demo.url}}">{{sim.demo.label}}</a> <span class="small">{{sim.demo.note}}</span></p>
         <p class="body">{{sim.lead}}</p>
 
-        <ul class="plain" id="sim-static">
-{{simConditions}}
+        <a class="shot" href="{{assetBase}}{{sim.casesImage}}"><img src="{{assetBase}}{{sim.casesImage}}" width="{{sim.casesWidth}}" height="{{sim.casesHeight}}" loading="lazy" alt="{{sim.casesAlt}}"></a>
+        <p class="small">{{sim.casesCaption}}</p>
+
+        <ul class="features">
+{{simFeatures}}
         </ul>
-        <div class="sim-live" id="sim-live" hidden>
-          <fieldset class="pills">
-            <legend>{{sim.legend}}</legend>
-{{simRadios}}
-          </fieldset>
-          <div class="scope sim-scope" aria-hidden="true">
-            <div class="bars" id="sim-other"></div>
-            <div class="bars" id="sim-bars"></div>
-          </div>
-          <p class="verdict" id="sim-text" aria-live="polite"></p>
-          <p class="small">{{sim.clipNote}}</p>
+
+        <h4 class="sub">{{sim.flow.title}}</h4>
+        <ol class="how">
+{{simFlow}}
+        </ol>
+
+        <div class="panel verdict-card">
+          <h4>{{sim.verdict.title}}</h4>
+          <p class="small">{{sim.verdict.note}}</p>
+          <ul class="turns">
+{{simTurns}}
+          </ul>
+          <p class="fail"><strong>{{sim.verdict.result}}</strong> {{sim.verdict.error}}</p>
         </div>
 
-        <div class="tool">
-          <div>
-            <h4>{{sim.toolHeading}}</h4>
-            <ul class="points">
-{{simToolPoints}}
-            </ul>
-            <p class="steps-title">{{sim.stepsHeading}}</p>
-            <ol class="steps">
-{{simSteps}}
-            </ol>
-            <p class="small">{{sim.stack}}</p>
-            <p><a href="{{sim.codeUrl}}">{{sim.codeLabel}}</a></p>
-          </div>
-          <figure class="shot">
-            <a href="{{assetBase}}{{sim.image}}"><img src="{{assetBase}}{{sim.image}}" width="{{sim.imageWidth}}" height="{{sim.imageHeight}}" loading="lazy" alt="{{sim.imageAlt}}"></a>
-            <figcaption class="small">{{sim.caption}}</figcaption>
-          </figure>
-        </div>
+        <a class="shot" href="{{assetBase}}{{sim.image}}"><img src="{{assetBase}}{{sim.image}}" width="{{sim.imageWidth}}" height="{{sim.imageHeight}}" loading="lazy" alt="{{sim.imageAlt}}"></a>
+        <p class="small">{{sim.stack}}</p>
+        <p><a href="{{sim.codeUrl}}">{{sim.codeLabel}}</a></p>
       </article>
     </section>
 
-    <section class="block work" id="experience" aria-labelledby="work-title">
-      <h2 id="work-title">{{work.heading}}</h2>
-      <p class="years-title">{{work.yearsTitle}}</p>
-      <ol class="years">
-{{workYears}}
-      </ol>
-      <ol class="log">
-{{workJobs}}
-      </ol>
-
+    <section class="block" aria-labelledby="arch-title">
       <div class="arch" id="arch">
-        <h3>{{work.arch.heading}}</h3>
+        <h2 id="arch-title">{{work.arch.heading}}</h2>
         <p class="small">{{work.arch.caption}}</p>
         <ul class="legend">
 {{archLegend}}
@@ -211,24 +177,35 @@
 {{archLayers}}
           </ol>
           <aside class="monitor" aria-label="{{work.arch.monitor.name}}">
-            <h4>{{work.arch.monitor.name}}</h4>
+            <h3>{{work.arch.monitor.name}}</h3>
             <p>{{work.arch.monitor.text}}</p>
             <svg class="beat" viewBox="0 0 120 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="base" pathLength="100" d="M0 12h30l6-9 8 18 7-12 5 3h64"/><path class="live" pathLength="100" d="M0 12h30l6-9 8 18 7-12 5 3h64"/></svg>
             <p class="small">{{work.arch.monitor.alerts}}</p>
           </aside>
         </div>
+        <p class="stage-note arch-note" id="arch-note" aria-live="polite">{{work.arch.pick}}</p>
         <figure class="shot monitor-shot">
-          <h4>{{work.arch.shot.heading}}</h4>
+          <h3>{{work.arch.shot.heading}}</h3>
           <p>{{work.arch.shot.text}}</p>
           <a href="{{assetBase}}{{work.arch.shot.image}}"><img src="{{assetBase}}{{work.arch.shot.image}}" width="{{work.arch.shot.width}}" height="{{work.arch.shot.height}}" loading="lazy" alt="{{work.arch.shot.alt}}"></a>
           <figcaption class="small">{{work.arch.shot.caption}}</figcaption>
         </figure>
-        <div class="evaluation">
-          <h4>{{work.arch.evaluation.name}}</h4>
-          <p>{{work.arch.evaluation.text}}</p>
-        </div>
-        <p class="stage-note arch-note" id="arch-note" aria-live="polite">{{work.arch.pick}}</p>
       </div>
+    </section>
+
+    <section class="block skills" id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">{{skills.heading}}</h2>
+      <p class="small">{{skills.note}}</p>
+      <ul class="skill-grid">
+{{skillRows}}
+      </ul>
+    </section>
+
+    <section class="block work" id="experience" aria-labelledby="work-title">
+      <h2 id="work-title">{{work.heading}}</h2>
+      <ol class="log">
+{{workJobs}}
+      </ol>
     </section>
 
     <section class="block about" id="about" aria-labelledby="about-title">
@@ -236,7 +213,7 @@
       <ul class="points prose">
 {{aboutPoints}}
       </ul>
-      <p class="small">{{about.education}}</p>
+      <p class="small edu">{{about.education}}</p>
     </section>
   </main>
 

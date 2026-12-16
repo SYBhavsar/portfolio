@@ -14,12 +14,12 @@
   "github": "https://github.com/SYBhavsar",
   "nav": [
     {
-      "label": "Skills",
-      "href": "#skills"
-    },
-    {
       "label": "Projects",
       "href": "#projects"
+    },
+    {
+      "label": "Skills",
+      "href": "#skills"
     },
     {
       "label": "Experience",
@@ -36,7 +36,7 @@
   ],
   "hero": {
     "headline": "I build voice AI you can talk to.",
-    "intro": "Voice AI Engineer in Pune. At Graas, I built the voice system behind its WhatsApp and web calls.",
+    "intro": "Voice AI Engineer in Pune. At work, I built the voice system behind WhatsApp and web calls.",
     "projectsButton": "See my projects",
     "facts": [
       {
@@ -51,47 +51,6 @@
         "label": "Looking for",
         "value": "Voice AI roles, in Pune or remote within India"
       }
-    ],
-    "proof": [
-      {
-        "lead": "5,000+ customers",
-        "text": "reached by outbound calling campaigns on the voice system I built at Graas."
-      },
-      {
-        "lead": "Under 14 minutes",
-        "text": "to explain everything that happened on a call, using the monitoring I built at Graas."
-      }
-    ]
-  },
-  "try": {
-    "heading": "Try it: talk over a voice bot",
-    "lead": "Pick a question. Watch what a good voice agent does.",
-    "sentence": "Your order shipped yesterday, and it should reach you tomorrow afternoon.",
-    "idleResult": "Nothing is recorded. This is a scripted demo.",
-    "youLabel": "You",
-    "botLabel": "Bot",
-    "scenarios": [
-      {
-        "id": "hmm",
-        "button": "What if I say \"hmm\"?",
-        "event": "hmm",
-        "stops": false,
-        "result": "The bot kept talking. A small \"hmm\" means \"I'm listening\", so a good voice agent ignores it."
-      },
-      {
-        "id": "interrupt",
-        "button": "What if I interrupt?",
-        "event": "Wait, I have a question",
-        "stops": true,
-        "result": "The bot stopped and listened. When you speak over it, a good voice agent stops talking."
-      },
-      {
-        "id": "other",
-        "button": "What if someone else speaks?",
-        "event": "(a different person) Hello? Who is this?",
-        "stops": false,
-        "result": "A good voice agent has to notice that a different person has started talking. That is one of the hardest listening problems, and I test for it."
-      }
     ]
   },
   "projects": {
@@ -101,7 +60,7 @@
   "agent": {
     "heading": "Voice Calling Agent",
     "summary": "A voice bot you can talk to from a web browser.",
-    "follow": "Follow one sentence through it",
+    "follow": "How one sentence travels through it",
     "play": "Play a call",
     "replay": "Play again",
     "stages": [
@@ -126,7 +85,7 @@
       {
         "name": "A lookup",
         "tech": "Tool call",
-        "text": "The AI can look something up mid-call. In the code, it's a pretend lookup.",
+        "text": "The AI looks up products in a database mid-call.",
         "icon": "search"
       },
       {
@@ -140,199 +99,420 @@
     "stack": "Built with Python, FastAPI, WebRTC, WebSockets, OpenAI and Gemini.",
     "codeUrl": "https://github.com/SYBhavsar/VoiceCallingAgent",
     "codeLabel": "Read the code on GitHub",
-    "points": [
-      "Speak into your browser's microphone.",
-      "An AI model (OpenAI or Gemini) works out the answer.",
-      "You hear the reply and see the words live.",
-      "A proof of concept, to see how natural a voice call can feel."
-    ],
     "demo": {
       "label": "Watch the demo",
       "url": "https://example.com/voice-calling-agent-demo",
       "note": "Mock link for now"
     },
-    "pick": "Click a step, or play the call."
-  },
-  "vad": {
-    "heading": "Knowing when someone has finished talking",
-    "summary": "A tool that checks how well a voice bot decides that you have finished speaking.",
-    "tryLabel": "Try it: find the end of the sentence",
-    "clipNote": "A made-up clip, drawn for this demo.",
-    "key": "Green line: your answer. Yellow line: where the bot starts replying.",
-    "srDescription": "Description of the clip: the caller speaks from 0.3 to 1.5 seconds, is silent from 1.5 to 2.4 seconds, speaks again from 2.4 to 3.7 seconds, then the line is silent until 6.0 seconds.",
-    "totalMs": 6000,
-    "endMs": 3700,
-    "words": [
+    "pick": "Click a step, or play the call.",
+    "features": [
       {
-        "text": "I want to change my",
-        "start": 300,
-        "end": 1500
+        "title": "Proof of concept",
+        "text": "Built to see how natural a voice call can feel."
       },
       {
-        "text": "delivery address",
-        "start": 2400,
-        "end": 3700
+        "title": "Interrupt anytime",
+        "text": "Cut in mid-sentence and it stops to listen."
+      },
+      {
+        "title": "Testable without a mic",
+        "text": "A program can call it too, not just a person."
+      },
+      {
+        "title": "Browser only, for now",
+        "text": "No real phone line yet.",
+        "limit": true
       }
-    ],
-    "guessLabel": "Where do you think the caller finished? Drag to mark it.",
-    "check": "Check my answer",
-    "right": "You got it. They finished at 3.7 s.",
-    "early": "Too early. They were only thinking, and finished at 3.7 s.",
-    "late": "A bit late. They finished at 3.7 s, so there was dead air.",
-    "ruleLabel": "Now set the bot's rule: how much silence means \"finished\"?",
-    "cut": "The bot jumps in at {at} s and cuts the caller off mid-sentence.",
-    "waited": "The bot waits for the whole sentence, then replies {wait} s after the caller finishes.",
-    "toolHeading": "The tool I built",
+    ]
+  },
+  "vad": {
+    "heading": "Does the bot hear you right?",
+    "summary": "A tool that checks whether a voice bot reacts to the right sounds at the right time.",
+    "game": {
+      "title": "Try it: you are the bot",
+      "botLabel": "Bot (you)",
+      "right": "Right.",
+      "wrong": "Not quite.",
+      "next": "Next",
+      "finish": "See my score",
+      "again": "Play again",
+      "score": "You got {score} of {total}.",
+      "outro": "A bot has to make these calls from sound alone, in a fraction of a second.",
+      "moments": [
+        {
+          "bot": "Your order shipped yesterday, and it…",
+          "heard": "Caller: “hmm”",
+          "ask": "You were speaking. What do you do?",
+          "choices": [
+            "Keep talking",
+            "Stop"
+          ],
+          "answer": 0,
+          "why": "“hmm” only means “I’m listening”.",
+          "sounds": [
+            {
+              "file": "bot.wav",
+              "at": 0
+            },
+            {
+              "file": "hmm.wav",
+              "at": 1600
+            }
+          ],
+          "stops": 1
+        },
+        {
+          "bot": "Your order shipped yesterday, and it…",
+          "heard": "Caller: “Wait, I have a question”",
+          "ask": "You were speaking. What do you do?",
+          "choices": [
+            "Keep talking",
+            "Stop"
+          ],
+          "answer": 1,
+          "why": "They want to speak, so stop and listen.",
+          "sounds": [
+            {
+              "file": "bot.wav",
+              "at": 0
+            },
+            {
+              "file": "question.wav",
+              "at": 1600
+            }
+          ],
+          "stops": 1
+        },
+        {
+          "bot": "Your order shipped yesterday, and it…",
+          "heard": "A horn honks outside",
+          "ask": "You were speaking. What do you do?",
+          "choices": [
+            "Keep talking",
+            "Stop"
+          ],
+          "answer": 0,
+          "why": "Noise is not the caller.",
+          "sounds": [
+            {
+              "file": "bot.wav",
+              "at": 0
+            },
+            {
+              "file": "horn.wav",
+              "at": 1600
+            }
+          ],
+          "stops": 1
+        },
+        {
+          "bot": "listening, not talking",
+          "heard": "Caller: “I want to change my…” and goes quiet",
+          "ask": "The caller has stopped. Is it your turn to talk?",
+          "choices": [
+            "No, wait",
+            "Yes, reply now"
+          ],
+          "answer": 0,
+          "why": "The caller was only thinking. They went on to say “delivery address”.",
+          "sounds": [
+            {
+              "file": "pause-start.wav",
+              "at": 0
+            }
+          ],
+          "stops": 1,
+          "after": [
+            {
+              "file": "pause-end.wav",
+              "at": 300
+            }
+          ]
+        }
+      ],
+      "play": "▶ Play the sound"
+    },
+    "results": {
+      "title": "What I measured on one recorded call",
+      "columns": [
+        "Gemini",
+        "Silero",
+        "Silero + Smart Turn"
+      ],
+      "rows": [
+        {
+          "label": "Caller starts noticed (of 19)",
+          "values": [
+            13,
+            16,
+            14
+          ],
+          "best": 1
+        },
+        {
+          "label": "“Hmm” correctly ignored (of 19)",
+          "values": [
+            16,
+            13,
+            14
+          ],
+          "best": 0
+        },
+        {
+          "label": "Cut off too early (fewer is better)",
+          "values": [
+            6,
+            7,
+            15
+          ],
+          "best": 0
+        },
+        {
+          "label": "False alarms (fewer is better)",
+          "values": [
+            15,
+            14,
+            17
+          ],
+          "best": 1
+        }
+      ],
+      "takeaway": "No system won every row, so I gave each one a single score.",
+      "note": "One recorded call with 19 starts, 19 stops and 19 “hmm”s marked. A small sample."
+    },
+    "codeUrl": "https://github.com/SYBhavsar/VAD-accuracy",
+    "codeLabel": "Read the code on GitHub",
     "image": "projects/vad-accuracy.png",
     "imageWidth": 1455,
     "imageHeight": 818,
     "imageAlt": "Accuracy report from the tool, comparing Gemini, Silero and Silero with Smart Turn on speech starts, filler words and speech ends, followed by a table of best settings found.",
-    "stack": "Built with Python, FastAPI, ONNX Runtime, Silero VAD, Smart Turn and Gemini.",
-    "codeUrl": "https://github.com/SYBhavsar/VAD-accuracy",
-    "codeLabel": "Read the code on GitHub",
-    "points": [
-      "A voice bot has to guess when you have stopped talking.",
-      "Too soon, and it cuts you off.",
-      "Too late, and the call goes quiet.",
-      "Software that tells speech from silence is called VAD (voice activity detection)."
-    ],
-    "toolPoints": [
-      "You mark a real recording by ear: when the caller starts, stops, or only says \"hmm\".",
-      "It checks Gemini, Silero, and Silero with Smart Turn against your marks.",
-      "It searches for better settings."
-    ],
-    "compare": {
-      "title": "One recorded call: times the bot cut the caller off too early",
-      "rows": [
+    "how": {
+      "title": "How the tool works",
+      "steps": [
         {
-          "label": "Wait 700 ms of silence",
-          "count": 7,
-          "kind": "before"
+          "name": "Mark",
+          "text": "I listen to a real recording and mark when the caller starts, stops or only says “hmm”."
         },
         {
-          "label": "Wait 1000 ms, plus other changes",
-          "count": 2,
-          "kind": "after"
+          "name": "Compare",
+          "text": "It checks Gemini, Silero and Silero with Smart Turn against those marks."
+        },
+        {
+          "name": "Search",
+          "text": "It changes the settings many times, scores each try and keeps the one with the fewest mistakes."
+        }
+      ]
+    },
+    "tags": [
+      "Python",
+      "FastAPI",
+      "ONNX Runtime",
+      "Silero VAD",
+      "Smart Turn",
+      "Gemini"
+    ],
+    "best": {
+      "title": "Best result: Silero, after trying 160 settings",
+      "lead": "My tool changed the settings again and again, scored every try on the same call, and kept the best: 160 combinations for Silero, 240 for Silero + Smart Turn. Lower score is better.",
+      "ranking": [
+        {
+          "name": "Silero, best settings found",
+          "score": 25
+        },
+        {
+          "name": "Silero + Smart Turn, best settings found",
+          "score": 41
+        },
+        {
+          "name": "Silero, starting settings",
+          "score": 47
+        },
+        {
+          "name": "Gemini, as used on the call",
+          "score": 68
+        },
+        {
+          "name": "Silero + Smart Turn, starting settings",
+          "score": 81
         }
       ],
-      "note": "The cost: the end of a sentence was noticed about 0.3 seconds later. One call is a small sample."
+      "formula": "Score = 3 × cut-offs + 2 × missed starts + 2 × missed ends + false alarms + reactions to “hmm”.",
+      "settings": "Best Silero settings: 1000 ms of silence, 300 ms of sound before it counts as speech, 0.7 confidence. The trade-off: the end of a sentence was noticed about 0.3 s later.",
+      "findingsTitle": "What the results show",
+      "findings": [
+        "Settings mattered a lot: searching for better ones roughly halved the score for both Silero setups.",
+        "The best settings were picked and scored on the same call, so they need testing on more calls."
+      ]
+    },
+    "demo": {
+      "label": "Watch the demo",
+      "url": "https://example.com/voice-calling-agent-demo",
+      "note": "Mock link for now"
     }
   },
   "sim": {
     "heading": "Voice Simulator",
     "summary": "Test calls to a voice bot before real customers make them.",
-    "lead": "It works on a quiet test call. It fails on a real one. Pick a line to see why.",
-    "legend": "Choose a phone line",
-    "clipNote": "Drawn for this demo, not recorded. The sentence is made up.",
-    "totalMs": 4000,
-    "words": [
-      {
-        "text": "Where is my order?",
-        "start": 300,
-        "end": 2000
-      }
-    ],
-    "conditions": [
-      {
-        "id": "clean",
-        "label": "Clean line",
-        "text": "Easy. Only the caller's voice is there."
-      },
-      {
-        "id": "noise",
-        "label": "Street noise",
-        "text": "A constant hiss sits under the voice. Is that sound speech?"
-      },
-      {
-        "id": "phone",
-        "label": "Phone quality",
-        "text": "The voice is squashed flat. The loud and soft parts blur together."
-      },
-      {
-        "id": "choppy",
-        "label": "Choppy audio",
-        "text": "Pieces drop out in the middle of words. Has the caller stopped, or did the line?"
-      },
-      {
-        "id": "talker",
-        "label": "Talker nearby",
-        "text": "Someone else is speaking behind the caller (green). Which voice does the agent follow?"
-      }
-    ],
-    "toolHeading": "The tool I built",
-    "stepsHeading": "Each test call goes through four steps",
-    "steps": [
-      "Queued",
-      "Calling",
-      "Recording",
-      "Done"
-    ],
+    "lead": "It works on a quiet test call. It fails on a real one. So each test case gets its own caller and phone line.",
     "image": "projects/voice-simulator-crop.png",
     "imageWidth": 1843,
     "imageHeight": 480,
     "imageAlt": "Run 23 in the tool, called Voice Test Bench in its header: finished at 100 percent, one of one calls done, with a progress strip for Queued, Calling, Recording and Done and an Open call button.",
-    "caption": "The tool's own header calls it Voice Test Bench.",
     "stack": "Built with Python, FastAPI, React, Gemini Live, Deepgram and SQLAlchemy.",
     "codeUrl": "https://github.com/SYBhavsar/voice-simulator",
     "codeLabel": "Read the code on GitHub",
-    "toolPoints": [
-      "Places simulated and replayed test calls to a voice agent.",
-      "Each call has its own customer and line conditions.",
-      "An AI judge scores the recordings.",
-      "Results are grouped into runs you can open call by call."
-    ]
+    "features": [
+      {
+        "title": "Simulated and replayed calls",
+        "text": "An AI caller, or a real caller’s recorded voice, phones the bot."
+      },
+      {
+        "title": "Your own conditions",
+        "text": "Each test call has its own customer and line."
+      },
+      {
+        "title": "AI judge",
+        "text": "It listens to the recording and says pass or fail, and where."
+      },
+      {
+        "title": "Runs you can open",
+        "text": "Results are grouped, and each call can be checked one by one."
+      }
+    ],
+    "flow": {
+      "title": "How a test works",
+      "steps": [
+        {
+          "name": "Pick a call",
+          "text": "A scenario, or a call to replay."
+        },
+        {
+          "name": "Make the line bad",
+          "text": "Add noise, dropouts or a second talker."
+        },
+        {
+          "name": "Call the bot",
+          "text": "The call is placed and recorded."
+        },
+        {
+          "name": "AI judge scores it",
+          "text": "Pass or fail, with the turn that went wrong."
+        }
+      ]
+    },
+    "verdict": {
+      "title": "What a verdict looks like",
+      "note": "An example written for this page, not a real call.",
+      "result": "Fail",
+      "turns": [
+        {
+          "who": "Caller",
+          "text": "I want to change my…"
+        },
+        {
+          "who": "Bot",
+          "text": "Sure, what would you like to change?"
+        },
+        {
+          "who": "Caller",
+          "text": "…delivery address."
+        }
+      ],
+      "error": "Turn 2: the bot replied before the caller had finished the sentence."
+    },
+    "casesImage": "projects/voice-simulator-cases.png",
+    "casesWidth": 1820,
+    "casesHeight": 656,
+    "casesAlt": "The Cases page of the tool: a list of test calls, each tagged with a caller, delay and line conditions such as choppy audio, street noise, a talker nearby or phone quality.",
+    "casesCaption": "The Cases page. Call IDs are hidden.",
+    "demo": {
+      "label": "Watch the demo",
+      "url": "https://example.com/voice-calling-agent-demo",
+      "note": "Mock link for now"
+    }
   },
   "work": {
     "heading": "Experience",
     "jobs": [
       {
-        "dates": "Jul 2024 to now",
-        "role": "AI Engineer, Graas, Pune",
+        "dates": "2026",
+        "role": "Voice AI",
+        "title": "AI Engineer, Graas, Pune",
         "bullets": [
-          "Designed, built and launched Graas's voice AI system, for WhatsApp calls and web.",
-          "Two-way, low-latency audio over WebRTC and WebSocket, working with OpenAI Realtime and Gemini Live.",
-          "Hand-off to a human agent in the middle of a call.",
-          "Outbound campaigns reaching 5,000+ customers.",
-          "Live call-quality and latency monitoring. I was once asked to explain everything that happened on a call, and with this monitoring I could do it in under 14 minutes.",
-          "Evaluation with manual review and A/B tests.",
-          "Shipped an LLM chat assistant that handles 1000+ user questions a day, with search that tries structured filters, then meaning-based search, then keywords.",
-          "Cut response time by about 40% with Redis queues and caching, on FastAPI and Laravel services serving 500+ concurrent sessions.",
-          "Let 10+ client organizations add their own tools and scheduled jobs without code changes or redeploys.",
-          "Built access control across 12 client organizations (OTP login, data kept separate per organization), plus the WhatsApp and Facebook integrations that carry 70% of interactions."
+          {
+            "head": "Voice AI, live",
+            "text": "Designed, built and launched the system for WhatsApp calls and web, with live-agent hand-off in the middle of a call."
+          },
+          {
+            "head": "5,000+",
+            "text": "Customers reached by outbound campaigns."
+          },
+          {
+            "head": "Under 14 min",
+            "text": "To explain everything that happened on a call when I was once asked to, using the live call-quality and latency monitoring."
+          },
+          {
+            "head": "Evaluation",
+            "text": "A system for the voice pipeline, using manual review and A/B tests to track and improve response quality."
+          }
         ]
       },
       {
-        "dates": "Jan to Jun 2024",
-        "role": "Software Engineer Intern, Graas, Pune",
+        "dates": "2025",
+        "role": "Conversational AI and automation",
+        "title": "AI Engineer, Graas, Pune",
         "bullets": [
-          "Built internal data-operations and code-analysis tools, before moving to voice."
+          {
+            "head": "1000+ a day",
+            "text": "User questions handled by the LLM chat assistant I shipped, including product discovery, cart and orders. Search tries structured filters, then meaning-based search, then keywords."
+          },
+          {
+            "head": "~40% faster",
+            "text": "Response time, using Redis queues and caching, on FastAPI and Laravel services serving 500+ concurrent sessions."
+          },
+          {
+            "head": "5 days → 1",
+            "text": "Client setup time. 10+ client organizations add their own tools and scheduled jobs without code changes or redeploys."
+          },
+          {
+            "head": "12 organizations",
+            "text": "Access control with OTP login and data kept separate, plus the WhatsApp and Facebook integrations that carry 70% of interactions."
+          }
         ]
-      }
-    ],
-    "yearsTitle": "How I got to voice, year by year",
-    "years": [
-      {
-        "year": "2024",
-        "text": "Pull request review automation. Seller panels for e-commerce websites."
       },
       {
-        "year": "2025",
-        "text": "Conversational AI on WhatsApp and Meta. A platform of e-commerce solutions."
-      },
-      {
-        "year": "2026",
-        "text": "The voice AI stack."
+        "dates": "2024",
+        "role": "Internal tools and seller panels",
+        "title": "Software Engineer Intern from January, AI Engineer from July, Graas, Pune",
+        "bullets": [
+          {
+            "head": "Impact analysis",
+            "text": "A static analysis tool that reads the code and returns the frontend URLs a change affects, ready to share."
+          },
+          {
+            "head": "Approval platform",
+            "text": "An internal platform for creating attributes, approved by an admin and a superuser. Queries are generated automatically and run once approved."
+          },
+          {
+            "head": "Seller panels",
+            "text": "Created and upgraded Magento seller panels for e-commerce."
+          },
+          {
+            "head": "One-page dashboard",
+            "text": "Orders, products, RFQs, customers, bulk orders and pending items with graphs, optimized to load together."
+          }
+        ]
       }
     ],
     "arch": {
-      "heading": "The system behind it",
-      "caption": "A simplified view of the voice system I built at Graas. Internal names and details are left out.",
+      "heading": "Inside a live voice system",
+      "caption": "The voice system I built, shown layer by layer.",
       "play": "Follow a call",
       "replay": "Follow it again",
-      "pick": "Click a layer, or follow a call through them.",
+      "pick": "",
       "layers": [
         {
-          "name": "Channels",
+          "name": "Entry points",
           "items": [
             "WhatsApp voice calls",
             "Web calls"
@@ -340,7 +520,7 @@
           "text": "Where the caller comes from. Every channel plugs in the same way."
         },
         {
-          "name": "Audio transport",
+          "name": "Audio streaming",
           "items": [
             "WebRTC",
             "WebSocket"
@@ -348,7 +528,7 @@
           "text": "Carries the caller's voice in and the AI's voice out, both ways at once. It can stop the AI's audio the moment the caller interrupts."
         },
         {
-          "name": "Call handler",
+          "name": "Call session",
           "items": [
             "AI answers",
             "Human takes over"
@@ -356,7 +536,7 @@
           "text": "Runs the call from start to finish. It can hand the call to a live agent in the middle."
         },
         {
-          "name": "AI layer",
+          "name": "Speech models",
           "items": [
             "OpenAI Realtime",
             "Gemini Live"
@@ -371,7 +551,7 @@
           "text": "While talking, the AI can ask the system to look something up or do something, then carry on."
         },
         {
-          "name": "Saved data",
+          "name": "Records",
           "items": [
             "Transcripts",
             "Call records",
@@ -391,7 +571,7 @@
         },
         {
           "kind": "watch",
-          "text": "Monitoring watches every layer"
+          "text": "Health checks watch every layer"
         }
       ],
       "between": [
@@ -417,16 +597,12 @@
         }
       ],
       "monitor": {
-        "name": "Monitoring",
-        "text": "Every layer is watched live for call quality and latency. I was once asked to explain everything that happened on a call, and with this I could do it in under 14 minutes.",
+        "name": "Health checks",
+        "text": "Every layer is watched live for call quality and latency.",
         "alerts": "Alerts go out when something looks wrong."
       },
-      "evaluation": {
-        "name": "Evaluation",
-        "text": "Manual review and A/B tests check response quality in production, and what they find feeds back into the system."
-      },
       "shot": {
-        "heading": "What the monitoring looks like",
+        "heading": "An actual health check",
         "text": "A replayed call. Sound waves show who spoke when, with tracks for turn-taking, tool calls, warnings and system events, and a list of events to click through.",
         "image": "projects/monitoring-view.png",
         "width": 1448,
@@ -441,35 +617,181 @@
     "groups": [
       {
         "part": "Understanding speech",
-        "tools": "Silero VAD, Smart Turn, Deepgram, ONNX Runtime"
+        "tools": [
+          {
+            "name": "Silero VAD",
+            "core": true
+          },
+          {
+            "name": "Smart Turn",
+            "core": true
+          },
+          {
+            "name": "Turn detection",
+            "core": true
+          },
+          {
+            "name": "Barge-in handling",
+            "core": true
+          },
+          {
+            "name": "Deepgram",
+            "core": false
+          },
+          {
+            "name": "ONNX Runtime",
+            "core": false
+          },
+          {
+            "name": "Noise cancellation (Krisp, Hush)",
+            "core": false
+          }
+        ]
       },
       {
         "part": "AI that talks back",
-        "tools": "OpenAI Realtime API, Gemini Live API"
+        "tools": [
+          {
+            "name": "OpenAI Realtime API",
+            "core": true
+          },
+          {
+            "name": "Gemini Live API",
+            "core": true
+          },
+          {
+            "name": "Tool calling",
+            "core": true
+          },
+          {
+            "name": "RAG",
+            "core": false
+          },
+          {
+            "name": "Hybrid search",
+            "core": false
+          },
+          {
+            "name": "Prompt caching",
+            "core": false
+          }
+        ]
       },
       {
         "part": "Moving audio",
-        "tools": "WebRTC, WebSocket, SIP, two-way audio streaming"
+        "tools": [
+          {
+            "name": "WebRTC",
+            "core": true
+          },
+          {
+            "name": "WebSocket",
+            "core": true
+          },
+          {
+            "name": "Two-way audio streaming",
+            "core": false
+          },
+          {
+            "name": "LiveKit",
+            "core": false
+          },
+          {
+            "name": "SIP telephony",
+            "core": false
+          },
+          {
+            "name": "Plivo",
+            "core": false
+          }
+        ]
       },
       {
         "part": "Running the system",
-        "tools": "Python, FastAPI, asyncio, Redis, Celery, Docker, AWS CodeDeploy"
+        "tools": [
+          {
+            "name": "Python",
+            "core": true
+          },
+          {
+            "name": "FastAPI",
+            "core": true
+          },
+          {
+            "name": "Redis",
+            "core": true
+          },
+          {
+            "name": "asyncio",
+            "core": false
+          },
+          {
+            "name": "Celery",
+            "core": false
+          },
+          {
+            "name": "Docker",
+            "core": false
+          },
+          {
+            "name": "AWS CodeDeploy",
+            "core": false
+          },
+          {
+            "name": "Kubernetes",
+            "core": false
+          }
+        ]
       },
       {
         "part": "Monitoring and testing",
-        "tools": "OpenSearch logs, Google Chat alerts, manual review, A/B tests, AI judges, Pytest"
+        "tools": [
+          {
+            "name": "AI judges",
+            "core": true
+          },
+          {
+            "name": "Latency tracing",
+            "core": true
+          },
+          {
+            "name": "Simulated-caller testing",
+            "core": true
+          },
+          {
+            "name": "OpenSearch logs",
+            "core": false
+          },
+          {
+            "name": "Google Chat alerts",
+            "core": false
+          },
+          {
+            "name": "Manual review",
+            "core": false
+          },
+          {
+            "name": "A/B tests",
+            "core": false
+          },
+          {
+            "name": "Pytest",
+            "core": false
+          }
+        ]
       }
-    ]
+    ],
+    "note": "Highlighted tags are my core skills."
   },
   "about": {
     "heading": "About me",
-    "education": "M.Sc. Computer Science, MIT World Peace University (2022 to 2024). B.Sc. Computer Science, SPPU (2019 to 2022).",
+    "education": "M.Sc. Computer Science, MIT World Peace University (2022 to 2024), GPA 8.06.\nB.Sc. Computer Science, SPPU (2019 to 2022), GPA 8.33.",
     "points": [
-      "Started on chat systems, found voice calls, and never left.",
-      "I understand how a thing works before I trust it, so I measure voice agents instead of saying they sound fine.",
-      "I keep going until the problem is actually solved.",
-      "Outside work: cricket (I watch closely) and food.",
-      "I speak Hindi, English and Marathi."
+      "I started on chat systems, moved to voice calls, and never left. I don't trust that a voice agent “sounds fine” until I've measured it.",
+      "I speak Hindi, English and Marathi, so I can hear for myself when a bot gets them wrong.",
+      "I published a paper on predicting student placement (IJFMR, 2024).",
+      "I qualified UGC-NET and Maharashtra SET on the first attempt.",
+      "Outside work: cricket and food."
     ]
   },
   "contact": {
@@ -477,7 +799,7 @@
     "text": "I'm open to voice AI roles, in Pune or remote within India. Email is the quickest way.",
     "linkedinLabel": "LinkedIn",
     "githubLabel": "GitHub",
-    "footer": "Made by hand with HTML, CSS and a little JavaScript. The demos on this page are scripted, and nothing is recorded."
+    "footer": "Made by hand with HTML, CSS and a little JavaScript. The demos are scripted, and nothing you do is recorded."
   },
   "todo": [
     "[ADD: what fixed the bot going silent, and what fixed the \"hmm\" problem; whether the second-speaker problem is solved]",
