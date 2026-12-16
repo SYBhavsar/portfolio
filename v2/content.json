@@ -100,9 +100,8 @@
     "codeUrl": "https://github.com/SYBhavsar/VoiceCallingAgent",
     "codeLabel": "Read the code on GitHub",
     "demo": {
-      "label": "Watch the demo",
-      "url": "https://example.com/voice-calling-agent-demo",
-      "note": "Mock link for now"
+      "label": "Try the live demo",
+      "url": "https://call.suyashbhavsar.in"
     },
     "pick": "Click a step, or play the call.",
     "features": [
@@ -345,9 +344,8 @@
       ]
     },
     "demo": {
-      "label": "Watch the demo",
-      "url": "https://example.com/voice-calling-agent-demo",
-      "note": "Mock link for now"
+      "label": "Try the live demo",
+      "url": "https://vad.suyashbhavsar.in"
     }
   },
   "sim": {
@@ -426,9 +424,8 @@
     "casesAlt": "The Cases page of the tool: a list of test calls, each tagged with a caller, delay and line conditions such as choppy audio, street noise, a talker nearby or phone quality.",
     "casesCaption": "The Cases page. Call IDs are hidden.",
     "demo": {
-      "label": "Watch the demo",
-      "url": "https://example.com/voice-calling-agent-demo",
-      "note": "Mock link for now"
+      "label": "Try the live demo",
+      "url": "https://simulate.suyashbhavsar.in"
     }
   },
   "work": {
@@ -804,7 +801,6 @@
   "todo": [
     "[ADD: what fixed the bot going silent, and what fixed the \"hmm\" problem; whether the second-speaker problem is solved]",
     "[ADD: year and one measured result per project]",
-    "[ADD: resume PDF with the new email and without the phone number]",
-    "[ADD: real demo link, replacing the mock link in agent.demo.url]"
+    "[ADD: resume PDF with the new email and without the phone number]"
   ]
 }
