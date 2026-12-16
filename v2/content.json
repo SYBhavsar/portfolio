@@ -429,8 +429,8 @@
         "heading": "What the monitoring looks like",
         "text": "A replayed call. Sound waves show who spoke when, with tracks for turn-taking, tool calls, warnings and system events, and a list of events to click through.",
         "image": "projects/monitoring-view.png",
-        "width": 1395,
-        "height": 522,
+        "width": 1448,
+        "height": 579,
         "alt": "The call-monitoring view: a sound-wave timeline of one call with tracks for turn-taking, tools, warnings and system events, and a list of signal events with their details.",
         "caption": "Customer details are cropped out."
       }
